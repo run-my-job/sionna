@@ -5,11 +5,7 @@
 
 name: "Lint check"
 
-on:
-  push:
-    branches: [ main ]
-  pull_request:
-    branches: [ main ]
+on: push
 
 permissions:
   contents: read
@@ -20,7 +16,7 @@ env:
 jobs:
   pylint:
     name: "Pylint"
-    runs-on: ubuntu-latest
+    runs-on: puzl-ubuntu-latest
     permissions:
       contents: read            # for checkout to fetch code
       security-events: write    # for github/codeql-action/upload-sarif to upload SARIF results
